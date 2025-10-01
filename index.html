@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmojiQL - The Database That Laughs Back</title>
+  <!-- Copyright Volkan Kücükbudak 
+   --- Logic is cool but borring, whats happen when when logic is cool and funny ? 
+         --- what else, have fun under the GPL3, please! 
+
+  ----- >
+    
+    <style>
+        /* ------------------------- */
+        /* 1. Globals & Variables    */
+        /* ------------------------- */
+        :root {
+            --bg-dark: #0d1117;
+            --bg-card: rgba(22, 27, 34, 0.5);
+            --bg-nav: rgba(13, 17, 23, 0.7);
+            --border-color: rgba(48, 54, 61, 0.5);
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --neon-green: #39ff14;
+            --neon-pink: #ff00ff;
+            --neon-yellow: #fff01f;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+        
+        pre, code {
+            font-family: var(--font-mono);
+        }
+
+        /* ------------------------- */
+        /* 2. Layout                 */
+        /* ------------------------- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+        
+        .section {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+            position: relative;
+        }
+
+        .grid-2-cols {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .flex { display: flex; }
+        .justify-between { justify-content: space-between; }
+        .items-center { align-items: center; }
+        .flex-col { flex-direction: column; }
+        .justify-center { justify-content: center; }
+        .gap-4 { gap: 1rem; }
+        .text-center { text-align: center; }
+
+        @media (min-width: 768px) {
+            .section {
+                padding-top: 8rem;
+                padding-bottom: 8rem;
+            }
+            .grid-2-cols {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ------------------------- */
+        /* 3. Components             */
+        /* ------------------------- */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--bg-nav);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .nav-link:hover {
+            color: white;
+            transition: color 0.3s;
+        }
+        
+        .button {
+            display: inline-block;
+            font-weight: 700;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .button:hover {
+            transform: scale(1.05);
+        }
+        
+        .button-green {
+            background-color: var(--neon-green);
+            color: black;
+        }
+        .button-green:hover {
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+
+        .button-pink {
+            background-color: var(--neon-pink);
+            color: white;
+        }
+        .button-pink:hover {
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+        
+        .code-block {
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        
+        .brand-text {
+            position: absolute;
+            z-index: -10;
+            font-weight: 900;
+            opacity: 0.05;
+            color: #2c3543;
+            user-select: none;
+        }
+
+        /* ------------------------- */
+        /* 4. Bubbles Animation      */
+        /* ------------------------- */
+        .bubble-background {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden;
+        }
+        .bubble {
+            position: absolute; border-radius: 50%; opacity: 0.1; animation: rise 25s infinite ease-in;
+        }
+        .bubble:nth-child(1) { left: 10%; width: 40px; height: 40px; animation-duration: 18s; background-color: var(--neon-green); }
+        .bubble:nth-child(2) { left: 20%; width: 20px; height: 20px; animation-duration: 12s; animation-delay: 2s; background-color: var(--neon-pink); }
+        .bubble:nth-child(3) { left: 35%; width: 50px; height: 50px; animation-duration: 22s; background-color: var(--neon-yellow); }
+        .bubble:nth-child(4) { left: 50%; width: 30px; height: 30px; animation-duration: 15s; animation-delay: 5s; background-color: var(--neon-green); }
+        .bubble:nth-child(5) { left: 65%; width: 60px; height: 60px; animation-duration: 20s; animation-delay: 1s; background-color: var(--neon-pink); }
+        .bubble:nth-child(6) { left: 80%; width: 35px; height: 35px; animation-duration: 17s; animation-delay: 3s; background-color: var(--neon-yellow); }
+        
+        @keyframes rise {
+            0% { transform: translateY(100vh) scale(0); }
+            100% { transform: translateY(-10vh) scale(1); }
+        }
+        
+        /* ------------------------- */
+        /* 5. Pinky's NoScript Style */
+        /* ------------------------- */
+        .noscript-banner {
+            background-color: var(--neon-yellow);
+            color: black;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+    </style>
+</head>
+<body>
+    
+    <noscript>
+        <div class="noscript-banner mono">
+            NARF! Brain's plan for world domination... uh, this site... needs JavaScript for the Query-O-Matic 9000! Poit!
+        </div>
+    </noscript>
+
+    <div class="bubble-background">
+        <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+        <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    </div>
+
+    <header class="header">
+        <nav class="container flex justify-between items-center" style="padding: 1rem 1.5rem;">
+            <a href="#home" class="mono" style="font-size: 1.5rem; font-weight: 700; color: var(--neon-green);">EmojiQL 🤪</a>
+            <div class="flex items-center" style="gap: 2rem;">
+                <a href="#brain" class="nav-link">The Brain</a>
+                <a href="#pinky" class="nav-link">The Playground</a>
+                <a href="https://github.com" target="_blank" class="card nav-link" style="padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.9rem;">GitHub</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="container section text-center" style="min-height: 80vh; display: flex; flex-direction: column; justify-content: center;">
+            <h1 class="mono" style="font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 900; margin-bottom: 1rem; color: var(--neon-yellow);">The Database That Laughs Back.</h1>
+            <h2 class="mono" style="font-size: clamp(1.5rem, 5vw, 2.5rem); margin-bottom: 2rem; color: var(--neon-green);">Query with Chaos. Powered by Emojis.</h2>
+            <p style="font-size: 1.25rem; max-width: 40rem; margin: 0 auto 2.5rem; color: var(--text-secondary);">
+                An absurd yet functional JSONL database engine, controlled by the universal language of emojis.
+            </p>
+            <div class="flex flex-col justify-center gap-4" style="flex-direction: row;">
+                <a href="https://github.com" target="_blank" class="button button-green">View Code on GitHub 🚀</a>
+                <a href="#pinky" class="button button-pink">Enter the Playground 👇</a>
+            </div>
+        </section>
+
+        <section id="brain" class="section container">
+            <div class="brand-text" style="top: 0; right: 0; font-size: 20rem;">Pinky</div>
+            <div class="text-center" style="margin-bottom: 4rem;">
+                <h2 class="mono" style="font-size: 2.5rem; color: var(--neon-yellow);">The Brain: How It Works</h2>
+                <p style="font-size: 1.25rem; color: var(--text-secondary); margin-top: 0.5rem;">The logic behind the madness.</p>
+            </div>
+            
+            <div class="grid-2-cols items-center">
+                <div>
+                    <h3 style="font-size: 2rem; color: var(--neon-green); margin-bottom: 1rem;">The PinkyDB Engine</h3>
+                    <p style="font-size: 1.1rem; color: var(--text-primary);">
+                        The core engine, `PinkyDB`, reads simple `.jsonl` files. Instead of complex SQL, you just type what you feel. It's logic, simplified.
+                    </p>
+                </div>
+                <div class="card code-block">
+                    <pre><code><span style="color:#8b949e"># Find all active & strong enemies</span>
+db.select("enemies", "😎 ➕ 🔥")
+
+<span style="color:#8b949e"># Find all bosses OR fast units</span>
+db.select("enemies", "👑 ➖ 🚀")
+
+<span style="color:#8b949e"># Find anything that is NOT deleted</span>
+db.select("enemies", "❌ 💀")</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="pinky" class="section container">
+            <div class="brand-text" style="bottom:0; left: 0; font-size: 10rem; transform: rotate(-12deg);">P<span style="color: var(--neon-pink);">i</span>nky</div>
+            <div class="text-center" style="margin-bottom: 4rem;">
+                <h2 class="mono" style="font-size: 2.5rem; color: var(--neon-pink);">The Playground: Try It Out!</h2>
+                <p style="font-size: 1.25rem; color: var(--text-secondary); margin-top: 0.5rem;">Enter the Query-O-Matic 9000.</p>
+            </div>
+            
+            <div class="card grid-2-cols" style="max-width: 56rem; margin: 0 auto; padding: 2rem;">
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div>
+                        <label class="mono" style="display: block; margin-bottom: 0.5rem; color: var(--neon-yellow);">Your Emoji-Query:</label>
+                        <div class="mono" style="background: var(--bg-dark); border-radius: 0.5rem; padding: 1rem; border: 1px solid var(--border-color);">
+                           db.select("data", "<span id="query-display" style="color: var(--neon-green);"></span>")
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem;">
+                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('😎')">😎</button>
+                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('🔥')">🔥</button>
+                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('🚀')">🚀</button>
+                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('👑')">👑</button>
+                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('➕')">➕</button>
+                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('➖')">➖</button>
+                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('❌')">❌</button>
+                         <button class="button" style="background-color: #ff4545;" onclick="clearQuery()">⌫</button>
+                    </div>
+                    <button onclick="executeQuery()" class="button button-green" style="width: 100%; margin-top: auto;">EXECUTE! 🎯</button>
+                </div>
+                <div style="display: flex; flex-direction: column;">
+                     <h3 class="mono" style="font-size: 1.25rem; color: var(--neon-green); margin-bottom: 1rem;">Result:</h3>
+                     <div class="code-block" style="background: var(--bg-dark); border-radius: 0.5rem; flex-grow: 1;">
+                        <pre id="result-display" style="height: 100%; padding: 1rem;"><code><span style="color: var(--text-secondary);">// Enter a query and hit EXECUTE!</span></code></pre>
+                     </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer style="border-top: 1px solid var(--border-color); padding: 2rem 0; text-align: center;">
+        <div class="container mono" style="color: var(--text-secondary);">
+           <div style="font-size: 2.5rem; font-weight: 900; opacity: 0.1; user-select: none;">PINKY</div>
+           <p>Built with ❤️ and 😂 for those who don't always take code seriously.</p>
+           <p style="font-size: 0.8rem; margin-top: 0.5rem;">&copy; 2025 EmojiQL Initiative</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentQuery = [];
+        const queryDisplay = document.getElementById('query-display');
+        const resultDisplay = document.getElementById('result-display');
+        
+        function updateQueryDisplay() {
+            queryDisplay.textContent = currentQuery.join(' ');
+        }
+        
+        function addEmoji(emoji) {
+            currentQuery.push(emoji);
+            updateQueryDisplay();
+        }
+        
+        function clearQuery() {
+            currentQuery.pop();
+            updateQueryDisplay();
+        }
+        
+        function executeQuery() {
+            const finalQuery = currentQuery.join(' ');
+            const mockResult = {
+                status: "success",
+                query: finalQuery,
+                results_found: Math.floor(Math.random() * 5),
+                execution_time: `0.0${Math.floor(Math.random() * 90 + 10)}s`,
+                data: Array.from({ length: Math.floor(Math.random() * 3) }, (_, i) => ({
+                    id: Math.floor(Math.random() * 1000),
+                    name: "Random Item " + (i + 1),
+                    tags: [currentQuery[0] || "✨", "🎉"]
+                }))
+            };
+            const formattedJson = JSON.stringify(mockResult, null, 2);
+            resultDisplay.innerHTML = `<code>${formattedJson}</code>`;
+        }
+        updateQueryDisplay();
+    </script>
+</body>
+</html>
