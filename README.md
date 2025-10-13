@@ -1,2 +1,2 @@
 
-emojiql.github.io
+About: https://emojiql.github.io
