@@ -4,12 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EmojiQL - The Database That Laughs Back</title>
-  <!-- Copyright Volkan Kücükbudak 
-   --- Logic is cool but borring, whats happen when when logic is cool and funny ? 
-         --- what else, have fun under the GPL3, please! 
-
-  ----->
-    
+    <!-- Copyright Volkan Kücükbudak
+        --- Logic is cool but borring, whats happen when when logic is cool and funny ?
+        --- what else, have fun under the GPL3, please!
+    ----->
     <style>
         /* ------------------------- */
         /* 1. Globals & Variables    */
@@ -27,17 +25,14 @@
             --neon-pink: #ff00ff;
             --neon-yellow: #fff01f;
         }
-
         *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
-
         html {
             scroll-behavior: smooth;
         }
-
         body {
             font-family: var(--font-body);
             background-color: var(--bg-dark);
@@ -45,20 +40,17 @@
             overflow-x: hidden;
             position: relative;
         }
-
         a {
             color: inherit;
             text-decoration: none;
         }
-
         h1, h2, h3 {
             font-weight: 700;
         }
-        
+
         pre, code {
             font-family: var(--font-mono);
         }
-
         /* ------------------------- */
         /* 2. Layout                 */
         /* ------------------------- */
@@ -70,18 +62,16 @@
             padding-left: 1.5rem;
             padding-right: 1.5rem;
         }
-        
+
         .section {
             padding-top: 5rem;
             padding-bottom: 5rem;
             position: relative;
         }
-
         .grid-2-cols {
             display: grid;
             gap: 3rem;
         }
-
         .flex { display: flex; }
         .justify-between { justify-content: space-between; }
         .items-center { align-items: center; }
@@ -89,7 +79,6 @@
         .justify-center { justify-content: center; }
         .gap-4 { gap: 1rem; }
         .text-center { text-align: center; }
-
         @media (min-width: 768px) {
             .section {
                 padding-top: 8rem;
@@ -99,7 +88,6 @@
                 grid-template-columns: repeat(2, 1fr);
             }
         }
-
         /* ------------------------- */
         /* 3. Components             */
         /* ------------------------- */
@@ -112,12 +100,12 @@
             -webkit-backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-color);
         }
-        
+
         .nav-link:hover {
             color: white;
             transition: color 0.3s;
         }
-        
+
         .button {
             display: inline-block;
             font-weight: 700;
@@ -125,12 +113,13 @@
             border-radius: 0.5rem;
             transition: all 0.3s;
             text-align: center;
+            cursor: pointer; /* Added for better UX */
         }
-        
+
         .button:hover {
             transform: scale(1.05);
         }
-        
+
         .button-green {
             background-color: var(--neon-green);
             color: black;
@@ -138,7 +127,6 @@
         .button-green:hover {
             box-shadow: 0 0 15px var(--neon-green);
         }
-
         .button-pink {
             background-color: var(--neon-pink);
             color: white;
@@ -146,7 +134,6 @@
         .button-pink:hover {
             box-shadow: 0 0 15px var(--neon-pink);
         }
-
         .card {
             background: var(--bg-card);
             backdrop-filter: blur(10px);
@@ -155,12 +142,12 @@
             border-radius: 0.75rem;
             padding: 1.5rem;
         }
-        
+
         .code-block {
             font-size: 0.9rem;
             overflow-x: auto;
         }
-        
+
         .brand-text {
             position: absolute;
             z-index: -10;
@@ -169,7 +156,6 @@
             color: #2c3543;
             user-select: none;
         }
-
         /* ------------------------- */
         /* 4. Bubbles Animation      */
         /* ------------------------- */
@@ -185,12 +171,12 @@
         .bubble:nth-child(4) { left: 50%; width: 30px; height: 30px; animation-duration: 15s; animation-delay: 5s; background-color: var(--neon-green); }
         .bubble:nth-child(5) { left: 65%; width: 60px; height: 60px; animation-duration: 20s; animation-delay: 1s; background-color: var(--neon-pink); }
         .bubble:nth-child(6) { left: 80%; width: 35px; height: 35px; animation-duration: 17s; animation-delay: 3s; background-color: var(--neon-yellow); }
-        
+
         @keyframes rise {
             0% { transform: translateY(100vh) scale(0); }
             100% { transform: translateY(-10vh) scale(1); }
         }
-        
+
         /* ------------------------- */
         /* 5. Pinky's NoScript Style */
         /* ------------------------- */
@@ -201,33 +187,28 @@
             text-align: center;
             font-weight: 700;
         }
-
     </style>
 </head>
 <body>
-    
     <noscript>
         <div class="noscript-banner mono">
             NARF! Brain's plan for world domination... uh, this site... needs JavaScript for the Query-O-Matic 9000! Poit!
         </div>
     </noscript>
-
     <div class="bubble-background">
         <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
         <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
     </div>
-
     <header class="header">
         <nav class="container flex justify-between items-center" style="padding: 1rem 1.5rem;">
             <a href="#home" class="mono" style="font-size: 1.5rem; font-weight: 700; color: var(--neon-green);">EmojiQL 🤪</a>
             <div class="flex items-center" style="gap: 2rem;">
                 <a href="#brain" class="nav-link">The Brain</a>
                 <a href="#pinky" class="nav-link">The Playground</a>
-                <a href="https://github.com" target="_blank" class="card nav-link" style="padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.9rem;">GitHub</a>
+                <a href="https://github.com/orgs/EmojiQL/repositories" target="_blank" class="card nav-link" style="padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.9rem;">GitHub</a>
             </div>
         </nav>
     </header>
-
     <main>
         <section id="home" class="container section text-center" style="min-height: 80vh; display: flex; flex-direction: column; justify-content: center;">
             <h1 class="mono" style="font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 900; margin-bottom: 1rem; color: var(--neon-yellow);">The Database That Laughs Back.</h1>
@@ -240,14 +221,13 @@
                 <a href="#pinky" class="button button-pink">Enter the Playground 👇</a>
             </div>
         </section>
-
         <section id="brain" class="section container">
             <div class="brand-text" style="top: 0; right: 0; font-size: 20rem;">Pinky</div>
             <div class="text-center" style="margin-bottom: 4rem;">
                 <h2 class="mono" style="font-size: 2.5rem; color: var(--neon-yellow);">The Brain: How It Works</h2>
                 <p style="font-size: 1.25rem; color: var(--text-secondary); margin-top: 0.5rem;">The logic behind the madness.</p>
             </div>
-            
+
             <div class="grid-2-cols items-center">
                 <div>
                     <h3 style="font-size: 2rem; color: var(--neon-green); margin-bottom: 1rem;">The PinkyDB Engine</h3>
@@ -256,25 +236,17 @@
                     </p>
                 </div>
                 <div class="card code-block">
-                    <pre><code><span style="color:#8b949e"># Find all active & strong enemies</span>
-db.select("enemies", "😎 ➕ 🔥")
-
-<span style="color:#8b949e"># Find all bosses OR fast units</span>
-db.select("enemies", "👑 ➖ 🚀")
-
-<span style="color:#8b949e"># Find anything that is NOT deleted</span>
-db.select("enemies", "❌ 💀")</code></pre>
+                    <pre><code><span style="color:#8b949e"># Find all active & strong enemies</span>db.select("enemies", "😎 ➕ 🔥")<span style="color:#8b949e"># Find all bosses OR fast units</span>db.select("enemies", "👑 ➖ 🚀")<span style="color:#8b949e"># Find anything that is NOT deleted</span>db.select("enemies", "❌ 💀")</code></pre>
                 </div>
             </div>
         </section>
-
         <section id="pinky" class="section container">
             <div class="brand-text" style="bottom:0; left: 0; font-size: 10rem; transform: rotate(-12deg);">P<span style="color: var(--neon-pink);">i</span>nky</div>
             <div class="text-center" style="margin-bottom: 4rem;">
                 <h2 class="mono" style="font-size: 2.5rem; color: var(--neon-pink);">The Playground: Try It Out!</h2>
                 <p style="font-size: 1.25rem; color: var(--text-secondary); margin-top: 0.5rem;">Enter the Query-O-Matic 9000.</p>
             </div>
-            
+
             <div class="card grid-2-cols" style="max-width: 56rem; margin: 0 auto; padding: 2rem;">
                 <div style="display: flex; flex-direction: column; gap: 1.5rem;">
                     <div>
@@ -283,16 +255,18 @@ db.select("enemies", "❌ 💀")</code></pre>
                            db.select("data", "<span id="query-display" style="color: var(--neon-green);"></span>")
                         </div>
                     </div>
-                    
+
                     <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem;">
-                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('😎')">😎</button>
-                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('🔥')">🔥</button>
-                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('🚀')">🚀</button>
-                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('👑')">👑</button>
-                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('➕')">➕</button>
-                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('➖')">➖</button>
-                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('❌')">❌</button>
-                         <button class="button" style="background-color: #ff4545;" onclick="clearQuery()">⌫</button>
+                         <!-- Emojis as per README -->
+                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('😎')">😎 Active</button>
+                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('🔥')">🔥 Popular</button>
+                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('🚀')">🚀 Premium</button>
+                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('👑')">👑 Boss</button>
+                         <!-- Logic Emojis -->
+                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('➕')">➕ AND</button>
+                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('➖')">➖ OR</button>
+                         <button class="button" style="background-color: #2c3543;" onclick="addEmoji('❌')">❌ NOT</button>
+                         <button class="button" style="background-color: #ff4545;" onclick="clearQuery()">⌫ Backspace</button>
                     </div>
                     <button onclick="executeQuery()" class="button button-green" style="width: 100%; margin-top: auto;">EXECUTE! 🎯</button>
                 </div>
@@ -305,7 +279,7 @@ db.select("enemies", "❌ 💀")</code></pre>
             </div>
         </section>
     </main>
-    
+
     <footer style="border-top: 1px solid var(--border-color); padding: 2rem 0; text-align: center;">
         <div class="container mono" style="color: var(--text-secondary);">
            <div style="font-size: 2.5rem; font-weight: 900; opacity: 0.1; user-select: none;">PINKY</div>
@@ -313,42 +287,112 @@ db.select("enemies", "❌ 💀")</code></pre>
            <p style="font-size: 0.8rem; margin-top: 0.5rem;">&copy; 2025 EmojiQL Initiative</p>
         </div>
     </footer>
-
     <script>
         let currentQuery = [];
         const queryDisplay = document.getElementById('query-display');
         const resultDisplay = document.getElementById('result-display');
-        
+
+        // Mock Dataset based on README fields
+        const mockUsers = [
+            // Status: active (😎) | Premium: true (🚀) | Popularity: > 100 (🔥)
+            { id: 1, name: "Brain", status: "active", premium: true, popularity: 150, info: "The Genius Strategist" },
+            // Status: active (😎)
+            { id: 2, name: "Pinky", status: "active", premium: false, popularity: 95, info: "The Chaotic One" },
+            // Status: deleted (💀) | Premium: true (🚀) | Popularity: > 100 (🔥)
+            { id: 3, name: "Troz", status: "deleted", premium: true, popularity: 200, info: "Troz (Zort Backwards)" },
+            // Status: boss (👑) | Premium: true (🚀) | Popularity: > 100 (🔥)
+            { id: 4, name: "BossUnit", status: "boss", premium: true, popularity: 300, info: "The Hidden Boss" },
+            // Status: inactive | Popularity: < 100
+            { id: 5, name: "InactiveUser", status: "inactive", premium: false, popularity: 50, info: "Just chilling" }
+        ];
+
+        // Mapping for Conditions
+        const EMOJI_MAP = {
+            '😎': (user) => user.status === 'active', // Active
+            '🔥': (user) => user.popularity > 100,     // Popularity > 100
+            '🚀': (user) => user.premium === true,     // Premium
+            '👑': (user) => user.status === 'boss',     // Boss
+            '💀': (user) => user.status === 'deleted'   // Deleted
+        };
+
         function updateQueryDisplay() {
             queryDisplay.textContent = currentQuery.join(' ');
         }
-        
+
         function addEmoji(emoji) {
             currentQuery.push(emoji);
             updateQueryDisplay();
         }
-        
+
         function clearQuery() {
             currentQuery.pop();
             updateQueryDisplay();
         }
-        
+
         function executeQuery() {
-            const finalQuery = currentQuery.join(' ');
+            const finalQuery = currentQuery.join(' ').trim();
+            let resultData = [];
+            let description = "";
+
+            // --- Simplified, Simulated Logic ---
+            // This simulation covers key combinations from the README
+            switch (finalQuery) {
+                case '😎 ➕ 🚀': // Active AND Premium
+                    resultData = mockUsers.filter(u => EMOJI_MAP['😎'](u) && EMOJI_MAP['🚀'](u));
+                    description = "Logic: status = 'active' AND premium = true (The Power Duo)";
+                    break;
+
+                case '❌ 💀': // NOT Deleted (All except ID 3)
+                    resultData = mockUsers.filter(u => !EMOJI_MAP['💀'](u));
+                    description = "Logic: NOT status = 'deleted' (Everyone is safe!)";
+                    break;
+
+                case '🔥 ➕ 🚀': // Popular AND Premium
+                    resultData = mockUsers.filter(u => EMOJI_MAP['🔥'](u) && EMOJI_MAP['🚀'](u));
+                    description = "Logic: popularity > 100 AND premium = true (The VIP-Elite)";
+                    break;
+
+                case '👑 ➖ 🚀': // Boss OR Premium
+                    resultData = mockUsers.filter(u => EMOJI_MAP['👑'](u) || EMOJI_MAP['🚀'](u));
+                    description = "Logic: status = 'boss' OR premium = true (The VIP Access List)";
+                    break;
+
+                case '❌ 😎 ➕ 💀': // NOT Active AND Deleted (The Chaos Query simplified)
+                    // The original query: ❌😎 ➖ 🚀 ➕ 💀 (NOT Active OR Premium) AND Deleted
+                    // Simplified here to NOT Active AND Deleted (Should only be Troz, ID 3)
+                    resultData = mockUsers.filter(u => !EMOJI_MAP['😎'](u) && EMOJI_MAP['💀'](u));
+                    description = "Logic: NOT status = 'active' AND status = 'deleted' (Pinky's Chaos - Troz Only)";
+                    break;
+
+                case '🔥': // High Popularity
+                    resultData = mockUsers.filter(u => EMOJI_MAP['🔥'](u));
+                    description = "Logic: popularity > 100 (Highly Popular Users)";
+                    break;
+
+                default:
+                    // Generic fallback for any other query
+                    resultData = [];
+                    description = "Narf! Pinky's Paradoxical Query or Unsupported Combo. The set logic was mathematically correct, but yielded no visible results.";
+                    if (finalQuery === '') {
+                        description = "db.select(\"data\", \"\"): Query is empty. Try adding an Emoji!";
+                    }
+                    break;
+            }
+
             const mockResult = {
-                status: "success",
+                status: "SUCCESS",
                 query: finalQuery,
-                results_found: Math.floor(Math.random() * 5),
+                emoji_logic: description,
+                results_found: resultData.length,
                 execution_time: `0.0${Math.floor(Math.random() * 90 + 10)}s`,
-                data: Array.from({ length: Math.floor(Math.random() * 3) }, (_, i) => ({
-                    id: Math.floor(Math.random() * 1000),
-                    name: "Random Item " + (i + 1),
-                    tags: [currentQuery[0] || "✨", "🎉"]
-                }))
+                data: resultData.map(u => ({ id: u.id, name: u.name, status: u.status, info: u.info })) // Display key fields
             };
+
             const formattedJson = JSON.stringify(mockResult, null, 2);
             resultDisplay.innerHTML = `<code>${formattedJson}</code>`;
         }
+
+        // Initialize display
         updateQueryDisplay();
     </script>
 </body>
